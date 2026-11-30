@@ -64,7 +64,11 @@ fix: |-
       }
     });
     rewrittenPath = unescapeRegex(toDestinationPath(params));
+    if (pathname.startsWith("/") && !rewrittenPath.startsWith("/")) {
+      rewrittenPath = \`/\${rewrittenPath}\`;
+    }
     rewrittenHost = unescapeRegex(toDestinationHost(params));
-    rewrittenQuery = unescapeRegex(toDestinationQuery(params));
+    rewrittenQuery = compileQueryString(queryString, params);
+    rewrittenHash = compileNonPath(hash, params);
   }
 `;
