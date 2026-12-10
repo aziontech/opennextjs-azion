@@ -1,5 +1,5 @@
 ---
-"@aziontech/opennextjs-azion": patch
+"@aziontech/opennextjs-azion": minor
 ---
 
 refactor: use the runtime polyfills of `@aziontech/unenv-preset` instead of the ones in the adapter
